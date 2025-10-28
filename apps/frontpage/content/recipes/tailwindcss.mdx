@@ -68,6 +68,24 @@ If you are using Angular, you will need to add the `tailwind.css` file to your `
 }
 ```
 
+### 2.2. Include Stories in Tailwind Content
+
+Depending on your project's structure, the `stories/` directory created by `npm create storybook@latest` may be outside the folders where Tailwind is looking for content. Make sure your stories are included in your Tailwind config's content array.
+
+```js
+// tailwind.config.js
+
+export default {
+  content: [
+    './src/**/*.{js,ts,jsx,tsx,mdx}', // your project's other code
+    './stories/**/*.{js,ts,jsx,tsx,mdx}', // include stories directory
+  ],
+  // other config settings
+}
+```
+
+This ensures Tailwind classes used in your stories are included in the final CSS bundle and enables proper Hot Module Replacement.
+
 ## 3. Add a theme switcher tool
 
 Tailwind comes out of the box with a light and dark theme. You can override those themes and add more. To get the most out of your stories, you should have a way to toggle between all of your themes.
@@ -80,7 +98,10 @@ First of all, update your `tailwind.config.js` file to [change themes based on a
 // tailwind.config.js
 
 module.exports = {
-  content: ['./src/**/*.{js,jsx,ts,tsx}'],
+  content: [
+    './src/**/*.{js,jsx,ts,tsx}',
+    './stories/**/*.{js,jsx,ts,tsx}', // include stories directory
+  ],
   // Toggle dark-mode based on .dark class or data-mode="dark"
   darkMode: ['class', '[data-mode="dark"]'],
   theme: {
