@@ -14,9 +14,9 @@ const siteUrl = process.env.CONTEXT === 'production';
 const schema = z.object({
   comment: z.string().optional(),
   feedback: z.string().optional(),
-  language: z.string(),
+  language: z.string().optional(),
   reaction: z.string(),
-  renderer: z.string(),
+  renderer: z.string().optional(),
   slug: z.string(),
   version: z.string(),
 });
@@ -119,6 +119,7 @@ async function queryGitHub<D extends object>(
 ): Promise<D> {
   const pat = process.env.GITHUB_STORYBOOK_BOT_PAT;
   if (!pat) {
+    console.error('GITHUB_STORYBOOK_BOT_PAT not found in environment');
     throw new Error('GITHUB_STORYBOOK_BOT_PAT not found in environment');
   }
 
@@ -137,13 +138,15 @@ async function queryGitHub<D extends object>(
     });
 
     if (response) {
-      const { data, errors } = (await response.json()) as {
+      const responseData = await response.json();
+      const { data, errors } = responseData as {
         data: D;
         errors: Error[];
       };
       if (!errors || errors.length === 0) {
         return data;
       }
+      console.error('GitHub API errors:', errors);
       throw new Error(errors.map((error) => error.message).join('\n'));
     }
     throw new Error('No response');
@@ -486,8 +489,8 @@ export async function sendFeedback(
 
   const slug = data.slug;
   const version = data.version;
-  const renderer = data.renderer;
-  const codeLanguage = data.language;
+  const renderer = data.renderer || 'unknown';
+  const codeLanguage = data.language || 'unknown';
   const rating = data.reaction as Rating;
   const comment = data.feedback;
   const spuriousComment = data.comment;
@@ -508,8 +511,10 @@ export async function sendFeedback(
 
     const path = slug.replace('/docs', '');
 
+    const origin = headersList.get('origin');
+    const expectedOrigin = process.env.URL ? `https://${process.env.URL}` : 'https://storybook.js.org';
     const hasValidOrigin = siteUrl
-      ? headersList.get('origin') === process.env.URL
+      ? origin === expectedOrigin || origin === 'https://storybook.js.org'
       : true;
     const hasValidReferer = headersList.get('referer')?.endsWith(path);
 
@@ -521,7 +526,14 @@ export async function sendFeedback(
             siteUrl,
             hasValidReferer,
             path,
-            headers,
+            origin,
+            expectedOrigin,
+            headers: {
+              origin: headersList.get('origin'),
+              referer: headersList.get('referer'),
+              'x-real-ip': headersList.get('x-real-ip'),
+              'x-forwarded-for': headersList.get('x-forwarded-for'),
+            },
           },
           null,
           2,
@@ -586,6 +598,7 @@ export async function sendFeedback(
       url,
     };
   } catch (error) {
+    console.error('Feedback submission error:', error);
     return {
       status: 'fail',
       message: 'Could not submit feedback. Please try again.',
