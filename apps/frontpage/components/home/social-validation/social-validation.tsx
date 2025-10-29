@@ -184,10 +184,7 @@ export function SocialValidation({
   discordMembers,
 }: SocialValidationProps) {
   return (
-    <section
-      className="pt-12 sm:pt-20 md:pt-28"
-      style={{ scrollbarWidth: 'none' }}
-    >
+    <section className="pt-12 sm:pt-20 md:pt-28">
       <Container className="justify-between gap-20 text-white md:flex lg:px-8">
         <h2 className="flex-1 text-4xl font-bold md:text-[56px]/[70px]">
           Made for frontend developers
@@ -218,7 +215,7 @@ export function SocialValidation({
           </div>
         </div>
       </Container>
-      <div className="mb-[calc(5rem-1rem)] mt-12 flex snap-x scroll-p-8 gap-8 overflow-scroll px-8 py-0 pb-4 text-white sm:mt-20 md:mt-28">
+      <div className="mb-[calc(5rem-1rem)] mt-12 flex snap-x scroll-p-8 gap-8 overflow-x-auto px-8 py-0 pb-4 text-white sm:mt-20 md:mt-28 horizontal-scroll">
         {storybooks.map((storybookProject) => (
           <a
             className="block w-[240px] flex-none no-underline sm:w-[480px]"
@@ -253,7 +250,7 @@ export function SocialValidation({
           </a>
         ))}
       </div>
-      <div className="mb-[calc(5rem-1rem)] mt-12 flex snap-x scroll-p-8 gap-8 overflow-scroll px-8 py-0 pb-4 sm:mt-20 md:mt-28">
+      <div className="mb-[calc(5rem-1rem)] mt-12 flex snap-x scroll-p-8 gap-8 overflow-x-auto px-8 py-0 pb-4 sm:mt-20 md:mt-28 horizontal-scroll">
         {projects.map((project) => (
           <a
             className="w-[240px] flex-none rounded-md bg-red-500"
