@@ -11,6 +11,7 @@ import { Search } from '../search';
 import { MobileMenu } from './mobile-menu';
 import { Button } from './button';
 import { Eyebrow } from './eyebrow';
+import { ThemeToggle } from '../theme-toggle';
 import { nav } from './nav';
 
 export interface HeaderProps {
@@ -127,6 +128,7 @@ export const Header: FC<HeaderProps> = ({
                 className="max-[440px]:ui-hidden"
                 variant={variant}
               />
+              <ThemeToggle variant={variant} className="ui-mr-2 max-[1040px]:ui-hidden" />
               <MobileMenu algoliaApiKey={algoliaApiKey} variant={variant} />
             </div>
           </div>

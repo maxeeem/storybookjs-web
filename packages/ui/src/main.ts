@@ -14,3 +14,4 @@ export { NewsletterForm } from './newsletter-form';
 export { Search } from './search';
 export { Pill } from './pill';
 export { SubHeader } from './sub-header';
+export { ThemeToggle } from './theme-toggle';
