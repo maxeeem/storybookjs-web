@@ -35,7 +35,7 @@ export default async function RootLayout({
   const { number: githubCount } = await fetchGithubCount();
 
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
           'min-h-screen bg-white font-sans antialiased dark:bg-slate-950',

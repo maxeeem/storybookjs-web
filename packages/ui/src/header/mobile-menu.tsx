@@ -7,6 +7,7 @@ import * as ScrollArea from '@radix-ui/react-scroll-area';
 import { cn } from '@repo/utils';
 // import { Search } from '../search';
 import { Arrow } from './arrow';
+import { ThemeToggle } from '../theme-toggle';
 import { nav } from './nav';
 import type { HeaderProps } from '.';
 
@@ -64,6 +65,10 @@ export const MobileMenu = ({
                   title={item.title}
                 />
               ))}
+              <div className="ui-flex ui-items-center ui-justify-between ui-h-10 ui-mt-4 ui-pl-3 ui-gap-2 ui-ml-1 ui-text-md md:ui-text-sm ui-text-slate-500 ui-font-semibold dark:ui-text-slate-400">
+                <span>Theme</span>
+                <ThemeToggle variant={variant} />
+              </div>
               <ScrollArea.Scrollbar
                 className="flex w-4 touch-none select-none p-1 data-[orientation=horizontal]:h-2.5 data-[orientation=horizontal]:flex-col"
                 orientation="vertical"
